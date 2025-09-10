@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroCode - Генератор скриптов для игр</title>
+    <style>
+        :root {
+            --primary: #6e44ff;
+            --secondary: #b892ff;
+            --accent: #0cce6b;
+            --dark: #1a1a2e;
+            --darker: #0d0d1a;
+            --light: #f0f0ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--primary);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--light);
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+        }
+        
+        .hero {
+            padding: 160px 0 100px;
+            text-align: center;
+            background: radial-gradient(circle at top right, rgba(110, 68, 255, 0.2), transparent 400px);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            color: var(--secondary);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-top: 20px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(110, 68, 255, 0.3);
+        }
+        
+        .features {
+            padding: 100px 0;
+            background: radial-gradient(circle at bottom left, rgba(184, 146, 255, 0.1), transparent 500px);
+        }
+        
+        h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--light);
+        }
+        
+        h2 span {
+            color: var(--accent);
+        }
+        
+        .engines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .engine-card {
+            background: rgba(26, 26, 46, 0.6);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(110, 68, 255, 0.3);
+        }
+        
+        .engine-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(110, 68, 255, 0.2);
+            border-color: var(--primary);
+        }
+        
+        .engine-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .engine-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .benefits {
+            padding: 100px 0;
+            background: radial-gradient(circle at top right, rgba(12, 206, 107, 0.1), transparent 500px);
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(26, 26, 46, 0.6);
+            border-radius: 15px;
+            border: 1px solid rgba(12, 206, 107, 0.3);
+        }
+        
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+        
+        .cta-section {
+            padding: 100px 0;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(110, 68, 255, 0.1), transparent 600px);
+        }
+        
+        footer {
+            background: var(--darker);
+            padding: 50px 0 30px;
+            text-align: center;
+            border-top: 1px solid rgba(110, 68, 255, 0.3);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(110, 68, 255, 0.2);
+            border-radius: 50%;
+            color: var(--light);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin: 0 10px;
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 180px 0 80px;
+            }
+        }
+        
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(110, 68, 255, 0.5);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles-container" id="particles"></div>
+    
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">N</div>
+                NeuroCode
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#features">Возможности</a></li>
+                    <li><a href="#benefits">Преимущества</a></li>
+                    <li><a href="#start">Начать</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="container">
+            <h1>NeuroCode: ТВОЙ КОД — ТВОЯ СИЛА!</h1>
+            <p>Генерируем скрипты для любой игровой вселенной! Преврати свои идеи в работающий код с помощью нашего AI-ассистента.</p>
+            <a href="#start" class="cta-button">Начать создавать</a>
+        </div>
+    </section>
+    
+    <section class="features" id="features">
+        <div class="container">
+            <h2>Мы генерируем крутые скрипты для <span>популярных движков</span></h2>
+            
+            <div class="engines-grid">
+                <div class="engine-card">
+                    <div class="engine-icon">🕹️</div>
+                    <h3>Roblox Studio</h3>
+                    <p>Скрипты на Lua для управления персонажем, создания лифтов, дверей, запуска катсцен, GUI-интерфейсов и любых игровых механик.</p>
+                </div>
+                
+                <div class="engine-card">
+                    <div class="engine-icon">🎮</div>
+                    <h3>Unity (C#)</h3>
+                    <p>Скрипты передвижения, стрельбы, спавна противников или сложной логики. Получи готовый, чистый код!</p>
+                </div>
+                
+                <div class="engine-card">
+                    <div class="engine-icon">⚡</div>
+                    <h3>Unreal Engine 5</h3>
+                    <p>Код на C++ для максимальной производительности или текстовое описание нод для Blueprint. Мощь AAA-проектов!</p>
+                </div>
+                
+                <div class="engine-card">
+                    <div class="engine-icon">🧩</div>
+                    <h3>Godot (GDScript)</h3>
+                    <p>Скрипты для 2D и 3D, чтобы ты мог сосредоточиться на творчестве. Идеально для инди-разработчиков.</p>
+                </div>
+                
+                <div class="engine-card">
+                    <div class="engine-icon">📱</div>
+                    <h3>И многое другое</h3>
+                    <p>Python для утилит, JavaScript для браузерных игр, скрипты для диалоговых систем, ИИ противников и управления инвентарем.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <h2>Почему выбирают <span>NeuroCode</span>?</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">⏱️</div>
+                    <h3>Экономия времени</h3>
+                    <p>Получай код в разы быстрее, чем при ручном написании.</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">🎓</div>
+                    <h3>Обучение</h3>
+                    <p>Идеально для новичков, чтобы разобраться в логике и синтаксисе.</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">✨</div>
+                    <h3>Простота</h3>
+                    <p>Просто напиши, что должна делать твоя игра, и получи код.</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <div class="benefit-icon">🤖</div>
+                    <h3>Мощь AI</h3>
+                    <p>Современные нейросети, которые понимают контекст и выдают качественный результат.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section" id="start">
+        <div class="container">
+            <h2>Хватит мечтать — <span>пора творить!</span></h2>
+            <p>Присоединяйся к нашему Telegram-каналу и начни генерировать код прямо сейчас!</p>
+            <a href="https://t.me/Neurotextai" class="cta-button">Перейти в Telegram-канал</a>
+            
+            <p style="margin-top: 40px; color: #b892ff;">Делитесь своими творениями в нашем канале с хештегом #NeuroCode! Лучшие работы мы публикуем! 🌟</p>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Главная</a>
+                <a href="#features">Возможности</a>
+                <a href="#benefits">Преимущества</a>
+                <a href="https://t.me/Neurotextai">Telegram</a>
+            </div>
+            
+            <div style="margin: 30px 0;">
+                <a href="https://t.me/Neurotextai" class="social-link">📢</a>
+            </div>
+            
+            <p>© 2023 NeuroCode. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Создание частиц для фона
+        document.addEventListener('DOMContentLoaded', function() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 20 + 5;
+                const colors = [
+                    'rgba(110, 68, 255, 0.6)',
+                    'rgba(184, 146, 255, 0.6)',
+                    'rgba(12, 206, 107, 0.6)'
+                ];
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.top = `${Math.random() * 100}vh`;
+                particle.style.animationDuration = `${Math.random() * 20 + 10}s`;
+                particle.style.animationDelay = `-${Math.random() * 20}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+            
+            // Плавная прокрутка для якорных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (this.getAttribute('href') !== '#') {
+                        document.querySelector(this.getAttribute('href')).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
